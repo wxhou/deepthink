@@ -52,6 +52,11 @@ Complex examples: trade-offs evaluation, multi-step analysis, architecture decis
 
 **Note**: Simple factual queries don't fall into any level — handled in Quick Mode.
 
+**Research discipline for hard, open-ended tasks (high effort, only when the user actually asks for open research)**:
+> Do exhaustive research on the web, and assume everything is false. Don't be biased by the results, but use them as inspiration to really deeply think through the problem and get to your own conclusions.
+
+Actively seek disconfirming evidence and conflicting sources instead of confirming an existing impression. Conclusions must still carry evidence sources and a confidence rating.
+
 **Complexity Rules**:
 - Needs external info/search? → +1 level, **must search**
 - Multiple sub-problems? → +1 level
