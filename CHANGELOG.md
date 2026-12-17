@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Eval judging**: `scripts/judge_evals.py` adds an LLM-as-judge quality layer
+  on top of the deterministic assertions — runs `claude -p` (same login as
+  `run_evals.py`, no extra API key), scores per-type criteria
+  (`assumption_check` / `coherence` / `protocol_fidelity` / `actionable` for
+  deep modes, `directness` / `correctness` / `relevance` for quick),
+  `--threshold` (default 0.7), `--jobs`, `--all-runs`, `--diff <iter>`,
+  `--dry-run`, writes/merges `judge.json` by (id, run). Self-test
+  `scripts/test_judge_evals.py` added to CI.
+
 ## 5.3.0 — 2026-10-26
 
 - **Protocol**: effort levels now describe expansion scope (direct analysis /

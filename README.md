@@ -103,7 +103,9 @@ deepthink/
 ├── scripts/
 │   ├── run_evals.py     # Run evals via claude CLI (--jobs, --only)
 │   ├── grade_evals.py   # Grade outputs (--diff, --only)
+│   ├── judge_evals.py   # LLM-as-judge quality scores via claude CLI
 │   ├── test_grade_evals.py
+│   ├── test_judge_evals.py
 │   ├── check_consistency.py
 │   └── deploy-site.sh   # Locked Cloudflare Pages deploy
 ├── site/
@@ -127,9 +129,15 @@ python scripts/run_evals.py --iter 2 --repeat 3    # run each case 3x for stabil
 python scripts/grade_evals.py --iter 1             # grade against assertions
 python scripts/grade_evals.py --iter 1 --diff 0    # compare with iteration 0
 python scripts/grade_evals.py --iter 2 --all-runs  # per-eval pass rate across repeats
+python scripts/judge_evals.py --iter 1             # LLM-as-judge quality scores (claude CLI)
+python scripts/judge_evals.py --iter 1 --only 0,3  # judge selected cases only
+python scripts/judge_evals.py --iter 2 --diff 1    # compare scores with iteration 1
+python scripts/judge_evals.py --iter 1 --dry-run   # print the judge prompt, no model call
 ```
 
-Outputs go to `deepthink-workspace/iteration-N/eval-{id}-{type}/with_skill/run-{k}/outputs/output.txt` (the legacy `.../with_skill/outputs/` layout is still read). Assertions check both form and substance: `quick` prompts must answer directly (no DeepThink template), deeper modes must emit the template with key assumptions and confidence, plus case-specific content checks (the four requested dimensions, key architecture components, B+ tree mechanics, etc.). `results.json` and `grades.json` capture machine-readable run and grade data. `deepthink-workspace/` lives outside the repo — old `iteration-*` directories can be deleted freely.
+`grade_evals.py` assertions check form and keywords (zero cost). `judge_evals.py` adds an LLM-as-judge quality layer through the `claude` CLI: non-quick cases are scored on `assumption_check` / `coherence` / `protocol_fidelity` / `actionable`, quick cases on `directness` / `correctness` / `relevance`. Each criterion is 0–1; `overall >= --threshold` (default 0.7) passes, written to `judge.json` (merged by eval id + run, so `--only` runs do not wipe earlier results). The judge runs `claude -p` (prompt via stdin) using the same login as `run_evals.py` — no extra API key, not wired into CI.
+
+Outputs go to `deepthink-workspace/iteration-N/eval-{id}-{type}/with_skill/run-{k}/outputs/output.txt` (the legacy `.../with_skill/outputs/` layout is still read). Assertions check both form and substance: `quick` prompts must answer directly (no DeepThink template), deeper modes must emit the template with key assumptions and confidence, plus case-specific content checks (the four requested dimensions, key architecture components, B+ tree mechanics, etc.). `results.json`, `grades.json` and `judge.json` capture machine-readable run, grade and judge data. `deepthink-workspace/` lives outside the repo — old `iteration-*` directories can be deleted freely.
 
 ## License
 

@@ -27,7 +27,9 @@ deepthink 宣传页部署目标:
 
 - `core/` —— 权威协议源(平台无关,`SKILL.md` 直接加载,无副本)
 - `site/` —— 宣传页(单文件 index.html)
-- `scripts/run_evals.py` —— 评测
+- `scripts/run_evals.py` —— 评测运行
+- `scripts/grade_evals.py` —— 确定性断言判分(零成本)
+- `scripts/judge_evals.py` —— LLM 判官评分(claude CLI,不接 CI)
 - `evals/evals.json` —— 16 条 evals + trigger 配置
 
 发布:`npx skills add wxhou/deepthink`(发布到 skills.sh)

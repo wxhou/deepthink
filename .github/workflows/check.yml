@@ -30,5 +30,8 @@ jobs:
       - name: Self-test grader
         run: python3 scripts/test_grade_evals.py
 
+      - name: Self-test judge (no model calls)
+        run: python3 scripts/test_judge_evals.py
+
       - name: Consistency checks
         run: python3 scripts/check_consistency.py
