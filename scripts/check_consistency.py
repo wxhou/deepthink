@@ -22,7 +22,7 @@ SKILL = ROOT / "SKILL.md"
 EVALS = ROOT / "evals" / "evals.json"
 README = ROOT / "README.md"
 SITE = ROOT / "site" / "index.html"
-CLAUDE_MD = ROOT / "CLAUDE.md"
+CLAUDE_MD = ROOT / "CLAUDE.md"  # optional: private CLAUDE.local.md is gitignored
 
 PROTOCOL_FILES = ["core/protocol.en.md", "core/protocol.zh.md"]
 KNOWN_ASSERTION_KEYS = {
@@ -88,7 +88,9 @@ def check_evals(errors: list[str]) -> None:
 
 
 def check_stale_refs(errors: list[str]) -> None:
-    files = [SKILL, README, CLAUDE_MD, *(ROOT / p for p in PROTOCOL_FILES)]
+    files = [SKILL, README, *(ROOT / p for p in PROTOCOL_FILES)]
+    if CLAUDE_MD.is_file():
+        files.append(CLAUDE_MD)
     for f in files:
         text = f.read_text(encoding="utf-8")
         for s in STALE_REFS:

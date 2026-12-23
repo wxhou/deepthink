@@ -111,7 +111,6 @@ deepthink/
 ├── site/
 │   └── index.html       # Landing page
 ├── .github/workflows/   # check.yml (consistency) + deploy-site.yml
-├── CLAUDE.md
 ├── CHANGELOG.md
 ├── LICENSE
 ├── package.json         # pinned wrangler devDependency
